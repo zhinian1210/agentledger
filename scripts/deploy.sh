@@ -45,7 +45,7 @@ echo "--- deploy (addpkg) ---"
 gnokey maketx addpkg \
   -pkgpath "$PKGPATH" \
   -pkgdir "$PKGDIR" \
-  -gas-fee 5000ugnot -gas-wanted 5000000 \
+  -gas-fee 40000ugnot -gas-wanted 35000000 \
   -max-deposit 3000000ugnot \
   -chainid "$CHAINID" -remote "$RPC" \
   ${GNO_HOME:+-home "$GNO_HOME"} \

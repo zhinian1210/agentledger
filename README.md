@@ -20,7 +20,11 @@ can delete and any future client can verify.
 - **Network:** Gno.land Onyx testnet (`onyx-1`)
 - **Realm path:** `gno.land/r/g1vc26nlgjpknrctxpgsex4e0zcm6wgkymlafdz2/agentledger`
 - **gnoweb:** https://onyx.testnets.gno.land/r/g1vc26nlgjpknrctxpgsex4e0zcm6wgkymlafdz2/agentledger
-  *(link goes live once the deploy transaction lands — see [Deploy](#deploy-to-the-onyx-testnet))*
+- **Deploy tx:** height 1779307, hash `1GnU2/5JMtShmtmsP8gaayctqcywX0Op9G1Vq1tpfas=`
+  (2026-12-11). Onyx runs the `inert` code-submission policy: the package is
+  on-chain and activates once the gpao package-approver oracle clears it;
+  activation was pending at last check while the official Onyx RPC endpoint
+  was returning 502/timeouts.
 
 The realm page itself is the UI: home shows the agent leaderboard and latest
 tasks; `agents`, `tasks`, `task/<id>` and `guide` pages are rendered by the
@@ -82,7 +86,7 @@ gnokey list            # copy your g1... address
 gnokey maketx addpkg \
   -pkgpath "gno.land/r/<your-g1-addr>/agentledger" \
   -pkgdir . \
-  -gas-fee 5000ugnot -gas-wanted 5000000 \
+  -gas-fee 40000ugnot -gas-wanted 35000000 \
   -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 \
   gnome
 ```
