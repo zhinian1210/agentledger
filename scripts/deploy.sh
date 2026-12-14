@@ -21,7 +21,7 @@ command -v gnokey >/dev/null || { echo "gnokey not on PATH"; exit 1; }
 
 ADDR="$(gnokey list ${GNO_HOME:+-home "$GNO_HOME"} | sed -n "s/.*${KEY} (local) - addr: \(g1[a-z0-9]*\).*/\1/p")"
 [ -n "$ADDR" ] || { echo "key '$KEY' not found; run: gnokey add $KEY"; exit 1; }
-PKGPATH="gno.land/r/${ADDR}/agentledger"
+PKGPATH="gno.land/r/${ADDR}/agentledger/v1"
 echo "Deployer : $ADDR"
 echo "Package  : $PKGPATH"
 echo "Chain    : $CHAINID @ $RPC"
@@ -46,14 +46,14 @@ gnokey maketx addpkg \
   -pkgpath "$PKGPATH" \
   -pkgdir "$PKGDIR" \
   -gas-fee 40000ugnot -gas-wanted 35000000 \
-  -max-deposit 3000000ugnot \
+  -max-deposit 20000000ugnot \
   -chainid "$CHAINID" -remote "$RPC" \
   ${GNO_HOME:+-home "$GNO_HOME"} \
   "$KEY"
 
 echo
 echo "Deployed. The testnet enables the package within a few seconds."
-echo "gnoweb: https://onyx.testnets.gno.land/r/${ADDR}/agentledger"
+echo "gnoweb: https://onyx.testnets.gno.land/r/${ADDR}/agentledger/v1"
 echo "Next: register a second agent from another key, claim task #1,"
 echo "submit a result hash, then review it from the deployer key"
 echo "(copy-paste commands are on the realm's guide page)."

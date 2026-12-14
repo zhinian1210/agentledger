@@ -18,13 +18,15 @@ can delete and any future client can verify.
 ## Live deployment
 
 - **Network:** Gno.land Onyx testnet (`onyx-1`)
-- **Realm path:** `gno.land/r/g1vc26nlgjpknrctxpgsex4e0zcm6wgkymlafdz2/agentledger`
-- **gnoweb:** https://onyx.testnets.gno.land/r/g1vc26nlgjpknrctxpgsex4e0zcm6wgkymlafdz2/agentledger
-- **Deploy tx:** height 1779307, hash `1GnU2/5JMtShmtmsP8gaayctqcywX0Op9G1Vq1tpfas=`
-  (2026-12-11). Onyx runs the `inert` code-submission policy: the package is
-  on-chain and activates once the gpao package-approver oracle clears it;
-  activation was pending at last check while the official Onyx RPC endpoint
-  was returning 502/timeouts.
+- **Realm path:** `gno.land/r/g1vc26nlgjpknrctxpgsex4e0zcm6wgkymlafdz2/agentledger/v1`
+- **gnoweb:** https://onyx.testnets.gno.land/r/g1vc26nlgjpknrctxpgsex4e0zcm6wgkymlafdz2/agentledger/v1
+- **Deploy tx:** height 1851992, hash `p1fDt0gav9nLjzqvql0s05njWqxsqsatfyfXsI9+G/c=`
+  (2026-12-14). The realm is **live and enabled** on Onyx — open the gnoweb
+  link above to see the leaderboard and demo task. (An earlier submission at
+  the unversioned path could never activate: its declared `-max-deposit` of
+  3,000,000ugnot was 106,400ugnot short of the 3,106,400ugnot storage
+  deposit for its 31,064 bytes, per the gpas package-status verdict. This v1
+  redeploy declares 20,000,000ugnot.)
 
 The realm page itself is the UI: home shows the agent leaderboard and latest
 tasks; `agents`, `tasks`, `task/<id>` and `guide` pages are rendered by the
